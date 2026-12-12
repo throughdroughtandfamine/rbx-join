@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Joining server…</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1e1f22; color: #f2f3f5; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+  main { padding: 24px; max-width: 420px; }
+  a.btn { display: inline-block; margin-top: 16px; padding: 12px 24px; border-radius: 8px; background: #248046; color: #fff; text-decoration: none; font-weight: 600; }
+  p.small { color: #949ba4; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Opening Roblox…</h1>
+  <p id="text">Allow your browser to open Roblox and you'll join the exact server.</p>
+  <a class="btn" id="open" href="#" hidden>Open Roblox</a>
+  <p class="small" id="hint" hidden>Nothing happened? Press the button above. You need the Roblox app installed.</p>
+</main>
+<script>
+  // Discord buttons can only open web links, and Roblox ignores the server in its web links,
+  // so this page forwards to the roblox:// link, which joins the exact server.
+  const q = new URLSearchParams(location.search);
+  const placeId = q.get("placeId") || "";
+  const server = q.get("gameInstanceId") || "";
+  if (/^\d{1,20}$/.test(placeId) && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(server)) {
+    const link = `roblox://experiences/start?placeId=${placeId}&gameInstanceId=${server}`;
+    const open = document.getElementById("open");
+    open.href = link;
+    open.hidden = false;
+    document.getElementById("hint").hidden = false;
+    location.href = link;
+  } else {
+    document.getElementById("title").textContent = "That join link isn't valid";
+    document.getElementById("text").textContent = "Press Join again on the bot's message.";
+  }
+</script>
+</body>
+</html>
